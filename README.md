@@ -1,4 +1,4 @@
-# MTDeck
+# ystandard
 
 Backlog のデータをエクスポートするためのコマンドラインツール
 

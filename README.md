@@ -1,4 +1,4 @@
-# OrderHistoryFilter
+# MTDeck
 
 Backlog のデータをエクスポートするためのコマンドラインツール
 

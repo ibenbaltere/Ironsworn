@@ -1,4 +1,4 @@
-# Enjineer
+# sniffle
 
 Backlog のデータをエクスポートするためのコマンドラインツール
 

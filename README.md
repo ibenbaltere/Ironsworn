@@ -1,4 +1,4 @@
-# sniffle
+# musical
 
 Backlog のデータをエクスポートするためのコマンドラインツール
 

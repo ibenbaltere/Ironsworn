@@ -1,4 +1,4 @@
-# sages
+# Ironsworn
 
 Backlog のデータをエクスポートするためのコマンドラインツール
 

@@ -1,4 +1,4 @@
-# ystandard
+# ComponentHeaderGUI
 
 Backlog のデータをエクスポートするためのコマンドラインツール
 

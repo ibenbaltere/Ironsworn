@@ -1,4 +1,4 @@
-# musical
+# Kimik2
 
 Backlog のデータをエクスポートするためのコマンドラインツール
 

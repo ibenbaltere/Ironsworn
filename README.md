@@ -1,10 +1,10 @@
-# backlog-exporter
+# techblog_cms
 
 Backlog のデータをエクスポートするためのコマンドラインツール
 
 [![oclif](https://img.shields.io/badge/cli-oclif-brightgreen.svg)](https://oclif.io)
-[![Version](https://img.shields.io/npm/v/backlog-exporter.svg)](https://npmjs.org/package/backlog-exporter)
-[![Downloads/week](https://img.shields.io/npm/dw/backlog-exporter.svg)](https://npmjs.org/package/backlog-exporter)
+[![Version](https://img.shields.io/npm/v/techblog_cms.svg)](https://npmjs.org/package/techblog_cms)
+[![Downloads/week](https://img.shields.io/npm/dw/techblog_cms.svg)](https://npmjs.org/package/techblog_cms)
 
 <!-- toc -->
 * [概要](#概要)
@@ -29,7 +29,7 @@ Backlog のデータをエクスポートするためのコマンドラインツ
 
 # 概要
 
-backlog-exporter は、Backlog のデータをローカルにエクスポートするためのコマンドラインツールです。
+techblog_cms は、Backlog のデータをローカルにエクスポートするためのコマンドラインツールです。
 現在、以下の機能をサポートしています：
 
 - **課題（Issue）のエクスポート**：Backlog の課題を Markdown ファイルとして保存（カスタム属性対応）
@@ -42,21 +42,21 @@ backlog-exporter は、Backlog のデータをローカルにエクスポート�
 
 <!-- usage -->
 ```sh-session
-$ npm install -g backlog-exporter
-$ backlog-exporter COMMAND
+$ npm install -g techblog_cms
+$ techblog_cms COMMAND
 running command...
-$ backlog-exporter (--version)
-backlog-exporter/0.7.1 linux-x64 node-v20.19.3
-$ backlog-exporter --help [COMMAND]
+$ techblog_cms (--version)
+techblog_cms/0.7.1 linux-x64 node-v20.19.3
+$ techblog_cms --help [COMMAND]
 USAGE
-  $ backlog-exporter COMMAND
+  $ techblog_cms COMMAND
 ...
 ```
 <!-- usagestop -->
 
 # 使用方法
 
-backlog-exporter を使用するには、Backlog のドメイン、プロジェクト ID（またはキー）、API キーが必要です。
+techblog_cms を使用するには、Backlog のドメイン、プロジェクト ID（またはキー）、API キーが必要です。
 
 API キーは以下の方法で指定できます：
 
@@ -68,35 +68,35 @@ API キーは以下の方法で指定できます：
 
 ```sh
 # 課題のエクスポート
-$ backlog-exporter issue --domain example.backlog.jp --projectIdOrKey PROJECT_KEY --apiKey YOUR_API_KEY --output ./issues
+$ techblog_cms issue --domain example.backlog.jp --projectIdOrKey PROJECT_KEY --apiKey YOUR_API_KEY --output ./issues
 
 # Wikiのエクスポート
-$ backlog-exporter wiki --domain example.backlog.jp --projectIdOrKey PROJECT_KEY --apiKey YOUR_API_KEY --output ./wiki
+$ techblog_cms wiki --domain example.backlog.jp --projectIdOrKey PROJECT_KEY --apiKey YOUR_API_KEY --output ./wiki
 
 # ドキュメントのエクスポート
-$ backlog-exporter document --domain example.backlog.jp --projectIdOrKey PROJECT_KEY --apiKey YOUR_API_KEY --output ./documents
+$ techblog_cms document --domain example.backlog.jp --projectIdOrKey PROJECT_KEY --apiKey YOUR_API_KEY --output ./documents
 
 # 課題・Wiki・ドキュメントの一括エクスポート
-$ backlog-exporter all --domain example.backlog.jp --projectIdOrKey PROJECT_KEY --apiKey YOUR_API_KEY --output ./backlog-data
+$ techblog_cms all --domain example.backlog.jp --projectIdOrKey PROJECT_KEY --apiKey YOUR_API_KEY --output ./backlog-data
 
 # 特定のデータタイプのみをエクスポート（onlyフラグ）
-$ backlog-exporter all --domain example.backlog.jp --projectIdOrKey PROJECT_KEY --apiKey YOUR_API_KEY --only issues,wiki
+$ techblog_cms all --domain example.backlog.jp --projectIdOrKey PROJECT_KEY --apiKey YOUR_API_KEY --only issues,wiki
 
 # 特定のデータタイプを除外してエクスポート（excludeフラグ）
-$ backlog-exporter all --domain example.backlog.jp --projectIdOrKey PROJECT_KEY --apiKey YOUR_API_KEY --exclude documents
+$ techblog_cms all --domain example.backlog.jp --projectIdOrKey PROJECT_KEY --apiKey YOUR_API_KEY --exclude documents
 
 # データの更新
-$ backlog-exporter update
+$ techblog_cms update
 ```
 
 npx を使用する場合は、コマンドの前に`npx`を付けるだけです：
 
 ```sh
 # npxを使った課題のエクスポート
-$ npx backlog-exporter issue --domain example.backlog.jp --projectIdOrKey PROJECT_KEY --apiKey YOUR_API_KEY --output ./issues
+$ npx techblog_cms issue --domain example.backlog.jp --projectIdOrKey PROJECT_KEY --apiKey YOUR_API_KEY --output ./issues
 
 # npxを使ったデータの更新
-$ npx backlog-exporter update
+$ npx techblog_cms update
 ```
 
 # 課題のエクスポート
@@ -105,19 +105,19 @@ $ npx backlog-exporter update
 
 ```sh
 # 基本的な使用方法
-$ backlog-exporter issue --domain example.backlog.jp --projectIdOrKey PROJECT_KEY --apiKey YOUR_API_KEY
+$ techblog_cms issue --domain example.backlog.jp --projectIdOrKey PROJECT_KEY --apiKey YOUR_API_KEY
 
 # 出力先を指定
-$ backlog-exporter issue --domain example.backlog.jp --projectIdOrKey PROJECT_KEY --apiKey YOUR_API_KEY --output ./issues
+$ techblog_cms issue --domain example.backlog.jp --projectIdOrKey PROJECT_KEY --apiKey YOUR_API_KEY --output ./issues
 
 # Markdownファイル名を課題キーにする
-$ backlog-exporter issue --domain example.backlog.jp --projectIdOrKey PROJECT_KEY --apiKey YOUR_API_KEY --issueKeyFileName
+$ techblog_cms issue --domain example.backlog.jp --projectIdOrKey PROJECT_KEY --apiKey YOUR_API_KEY --issueKeyFileName
 
 # 課題キーでフォルダを作成する
-$ backlog-exporter issue --domain example.backlog.jp --projectIdOrKey PROJECT_KEY --apiKey YOUR_API_KEY --issueKeyFolder
+$ techblog_cms issue --domain example.backlog.jp --projectIdOrKey PROJECT_KEY --apiKey YOUR_API_KEY --issueKeyFolder
 
 # 課題キーでフォルダを作成し、Markdownファイル名も課題キーにする
-$ backlog-exporter issue --domain example.backlog.jp --projectIdOrKey PROJECT_KEY --apiKey YOUR_API_KEY --issueKeyFileName --issueKeyFolder
+$ techblog_cms issue --domain example.backlog.jp --projectIdOrKey PROJECT_KEY --apiKey YOUR_API_KEY --issueKeyFileName --issueKeyFolder
 ```
 
 エクスポートされた課題は、指定したディレクトリ内に Markdown ファイルとして保存されます。ファイル名は課題のキーに基づいて自動的に生成されます。
@@ -152,10 +152,10 @@ $ backlog-exporter issue --domain example.backlog.jp --projectIdOrKey PROJECT_KE
 
 ```sh
 # 基本的な使用方法
-$ backlog-exporter wiki --domain example.backlog.jp --projectIdOrKey PROJECT_KEY --apiKey YOUR_API_KEY
+$ techblog_cms wiki --domain example.backlog.jp --projectIdOrKey PROJECT_KEY --apiKey YOUR_API_KEY
 
 # 出力先を指定
-$ backlog-exporter wiki --domain example.backlog.jp --projectIdOrKey PROJECT_KEY --apiKey YOUR_API_KEY --output ./wiki
+$ techblog_cms wiki --domain example.backlog.jp --projectIdOrKey PROJECT_KEY --apiKey YOUR_API_KEY --output ./wiki
 ```
 
 エクスポートされた Wiki は、指定したディレクトリ内に Markdown ファイルとして保存されます。Wiki の階層構造は保持され、ディレクトリ構造として再現されます。
@@ -166,13 +166,13 @@ $ backlog-exporter wiki --domain example.backlog.jp --projectIdOrKey PROJECT_KEY
 
 ```sh
 # 基本的な使用方法
-$ backlog-exporter document --domain example.backlog.jp --projectIdOrKey PROJECT_KEY --apiKey YOUR_API_KEY
+$ techblog_cms document --domain example.backlog.jp --projectIdOrKey PROJECT_KEY --apiKey YOUR_API_KEY
 
 # 出力先を指定
-$ backlog-exporter document --domain example.backlog.jp --projectIdOrKey PROJECT_KEY --apiKey YOUR_API_KEY --output ./documents
+$ techblog_cms document --domain example.backlog.jp --projectIdOrKey PROJECT_KEY --apiKey YOUR_API_KEY --output ./documents
 
 # キーワード検索
-$ backlog-exporter document --domain example.backlog.jp --projectIdOrKey PROJECT_KEY --apiKey YOUR_API_KEY --keyword 仕様書
+$ techblog_cms document --domain example.backlog.jp --projectIdOrKey PROJECT_KEY --apiKey YOUR_API_KEY --keyword 仕様書
 ```
 
 ## ドキュメントの出力方法
@@ -216,16 +216,16 @@ documents/
 
 ```sh
 # 基本的な使用方法
-$ backlog-exporter all --domain example.backlog.jp --projectIdOrKey PROJECT_KEY --apiKey YOUR_API_KEY
+$ techblog_cms all --domain example.backlog.jp --projectIdOrKey PROJECT_KEY --apiKey YOUR_API_KEY
 
 # 出力先を指定
-$ backlog-exporter all --domain example.backlog.jp --projectIdOrKey PROJECT_KEY --apiKey YOUR_API_KEY --output ./backlog-data
+$ techblog_cms all --domain example.backlog.jp --projectIdOrKey PROJECT_KEY --apiKey YOUR_API_KEY --output ./backlog-data
 
 # 特定のデータタイプのみをエクスポート（onlyフラグ）
-$ backlog-exporter all --domain example.backlog.jp --projectIdOrKey PROJECT_KEY --apiKey YOUR_API_KEY --only issues,wiki
+$ techblog_cms all --domain example.backlog.jp --projectIdOrKey PROJECT_KEY --apiKey YOUR_API_KEY --only issues,wiki
 
 # 特定のデータタイプを除外してエクスポート（excludeフラグ）
-$ backlog-exporter all --domain example.backlog.jp --projectIdOrKey PROJECT_KEY --apiKey YOUR_API_KEY --exclude documents
+$ techblog_cms all --domain example.backlog.jp --projectIdOrKey PROJECT_KEY --apiKey YOUR_API_KEY --exclude documents
 ```
 
 一括エクスポートでは、課題は`issues`ディレクトリに、Wiki は`wiki`ディレクトリに、ドキュメントは`documents`ディレクトリに保存されます。
@@ -240,10 +240,10 @@ $ backlog-exporter all --domain example.backlog.jp --projectIdOrKey PROJECT_KEY 
 
 ```sh
 # 課題とWikiのみをエクスポート
-$ backlog-exporter all --domain example.backlog.jp --projectIdOrKey PROJECT_KEY --only issues,wiki
+$ techblog_cms all --domain example.backlog.jp --projectIdOrKey PROJECT_KEY --only issues,wiki
 
 # ドキュメントのみをエクスポート
-$ backlog-exporter all --domain example.backlog.jp --projectIdOrKey PROJECT_KEY --only documents
+$ techblog_cms all --domain example.backlog.jp --projectIdOrKey PROJECT_KEY --only documents
 ```
 
 ### --exclude フラグ
@@ -252,10 +252,10 @@ $ backlog-exporter all --domain example.backlog.jp --projectIdOrKey PROJECT_KEY 
 
 ```sh
 # ドキュメント以外（課題とWiki）をエクスポート
-$ backlog-exporter all --domain example.backlog.jp --projectIdOrKey PROJECT_KEY --exclude documents
+$ techblog_cms all --domain example.backlog.jp --projectIdOrKey PROJECT_KEY --exclude documents
 
 # 課題以外（WikiとDocuments）をエクスポート
-$ backlog-exporter all --domain example.backlog.jp --projectIdOrKey PROJECT_KEY --exclude issues
+$ techblog_cms all --domain example.backlog.jp --projectIdOrKey PROJECT_KEY --exclude issues
 ```
 
 **注意**: `--only`と`--exclude`フラグは同時に使用できません。どちらか一方を使用してください。
@@ -266,38 +266,38 @@ $ backlog-exporter all --domain example.backlog.jp --projectIdOrKey PROJECT_KEY 
 
 ```sh
 # カレントディレクトリとそのサブディレクトリのデータを更新
-$ backlog-exporter update
+$ techblog_cms update
 
 # 指定したディレクトリとそのサブディレクトリのデータを更新
-$ backlog-exporter update ./my-project
+$ techblog_cms update ./my-project
 
 # 確認プロンプトをスキップして更新
-$ backlog-exporter update --force
+$ techblog_cms update --force
 
 # 課題のみを更新
-$ backlog-exporter update --issuesOnly
+$ techblog_cms update --issuesOnly
 
 # Wikiのみを更新
-$ backlog-exporter update --wikisOnly
+$ techblog_cms update --wikisOnly
 
 # ドキュメントのみを更新
-$ backlog-exporter update --documentsOnly
+$ techblog_cms update --documentsOnly
 
 # APIキーを指定して更新
-$ backlog-exporter update --apiKey YOUR_API_KEY
+$ techblog_cms update --apiKey YOUR_API_KEY
 ```
 
 更新コマンドは、各ディレクトリの設定ファイルに基づいて、課題・Wiki・ドキュメントを自動的に更新します。設定ファイルが見つかったディレクトリでは、そのディレクトリ内のファイルが直接更新されます（サブフォルダは作成されません）。
 
 # コマンド
 
-## `backlog-exporter help [COMMAND]`
+## `techblog_cms help [COMMAND]`
 
-Display help for backlog-exporter.
+Display help for techblog_cms.
 
 ```
 USAGE
-  $ backlog-exporter help [COMMAND...] [-n]
+  $ techblog_cms help [COMMAND...] [-n]
 
 ARGUMENTS
   COMMAND...  Command to show help for.
@@ -306,18 +306,18 @@ FLAGS
   -n, --nested-commands  Include all nested commands in the output.
 
 DESCRIPTION
-  Display help for backlog-exporter.
+  Display help for techblog_cms.
 ```
 
 _See code: [@oclif/plugin-help](https://github.com/oclif/plugin-help/blob/v6.2.26/src/commands/help.ts)_
 
-## `backlog-exporter plugins`
+## `techblog_cms plugins`
 
 List installed plugins.
 
 ```
 USAGE
-  $ backlog-exporter plugins [--json] [--core]
+  $ techblog_cms plugins [--json] [--core]
 
 FLAGS
   --core  Show core plugins.
@@ -329,18 +329,18 @@ DESCRIPTION
   List installed plugins.
 
 EXAMPLES
-  $ backlog-exporter plugins
+  $ techblog_cms plugins
 ```
 
 _See code: [@oclif/plugin-plugins](https://github.com/oclif/plugin-plugins/blob/v5.4.34/src/commands/plugins/index.ts)_
 
-## `backlog-exporter plugins add PLUGIN`
+## `techblog_cms plugins add PLUGIN`
 
-Installs a plugin into backlog-exporter.
+Installs a plugin into techblog_cms.
 
 ```
 USAGE
-  $ backlog-exporter plugins add PLUGIN... [--json] [-f] [-h] [-s | -v]
+  $ techblog_cms plugins add PLUGIN... [--json] [-f] [-h] [-s | -v]
 
 ARGUMENTS
   PLUGIN...  Plugin to install.
@@ -355,7 +355,7 @@ GLOBAL FLAGS
   --json  Format output as json.
 
 DESCRIPTION
-  Installs a plugin into backlog-exporter.
+  Installs a plugin into techblog_cms.
 
   Uses npm to install plugins.
 
@@ -365,29 +365,29 @@ DESCRIPTION
   Use the BACKLOG_EXPORTER_NPM_REGISTRY environment variable to set the npm registry.
 
 ALIASES
-  $ backlog-exporter plugins add
+  $ techblog_cms plugins add
 
 EXAMPLES
   Install a plugin from npm registry.
 
-    $ backlog-exporter plugins add myplugin
+    $ techblog_cms plugins add myplugin
 
   Install a plugin from a github url.
 
-    $ backlog-exporter plugins add https://github.com/someuser/someplugin
+    $ techblog_cms plugins add https://github.com/someuser/someplugin
 
   Install a plugin from a github slug.
 
-    $ backlog-exporter plugins add someuser/someplugin
+    $ techblog_cms plugins add someuser/someplugin
 ```
 
-## `backlog-exporter plugins:inspect PLUGIN...`
+## `techblog_cms plugins:inspect PLUGIN...`
 
 Displays installation properties of a plugin.
 
 ```
 USAGE
-  $ backlog-exporter plugins inspect PLUGIN...
+  $ techblog_cms plugins inspect PLUGIN...
 
 ARGUMENTS
   PLUGIN...  [default: .] Plugin to inspect.
@@ -403,18 +403,18 @@ DESCRIPTION
   Displays installation properties of a plugin.
 
 EXAMPLES
-  $ backlog-exporter plugins inspect myplugin
+  $ techblog_cms plugins inspect myplugin
 ```
 
 _See code: [@oclif/plugin-plugins](https://github.com/oclif/plugin-plugins/blob/v5.4.34/src/commands/plugins/inspect.ts)_
 
-## `backlog-exporter plugins install PLUGIN`
+## `techblog_cms plugins install PLUGIN`
 
-Installs a plugin into backlog-exporter.
+Installs a plugin into techblog_cms.
 
 ```
 USAGE
-  $ backlog-exporter plugins install PLUGIN... [--json] [-f] [-h] [-s | -v]
+  $ techblog_cms plugins install PLUGIN... [--json] [-f] [-h] [-s | -v]
 
 ARGUMENTS
   PLUGIN...  Plugin to install.
@@ -429,7 +429,7 @@ GLOBAL FLAGS
   --json  Format output as json.
 
 DESCRIPTION
-  Installs a plugin into backlog-exporter.
+  Installs a plugin into techblog_cms.
 
   Uses npm to install plugins.
 
@@ -439,31 +439,31 @@ DESCRIPTION
   Use the BACKLOG_EXPORTER_NPM_REGISTRY environment variable to set the npm registry.
 
 ALIASES
-  $ backlog-exporter plugins add
+  $ techblog_cms plugins add
 
 EXAMPLES
   Install a plugin from npm registry.
 
-    $ backlog-exporter plugins install myplugin
+    $ techblog_cms plugins install myplugin
 
   Install a plugin from a github url.
 
-    $ backlog-exporter plugins install https://github.com/someuser/someplugin
+    $ techblog_cms plugins install https://github.com/someuser/someplugin
 
   Install a plugin from a github slug.
 
-    $ backlog-exporter plugins install someuser/someplugin
+    $ techblog_cms plugins install someuser/someplugin
 ```
 
 _See code: [@oclif/plugin-plugins](https://github.com/oclif/plugin-plugins/blob/v5.4.34/src/commands/plugins/install.ts)_
 
-## `backlog-exporter plugins link PATH`
+## `techblog_cms plugins link PATH`
 
 Links a plugin into the CLI for development.
 
 ```
 USAGE
-  $ backlog-exporter plugins link PATH [-h] [--install] [-v]
+  $ techblog_cms plugins link PATH [-h] [--install] [-v]
 
 ARGUMENTS
   PATH  [default: .] path to plugin
@@ -483,18 +483,18 @@ DESCRIPTION
 
 
 EXAMPLES
-  $ backlog-exporter plugins link myplugin
+  $ techblog_cms plugins link myplugin
 ```
 
 _See code: [@oclif/plugin-plugins](https://github.com/oclif/plugin-plugins/blob/v5.4.34/src/commands/plugins/link.ts)_
 
-## `backlog-exporter plugins remove [PLUGIN]`
+## `techblog_cms plugins remove [PLUGIN]`
 
 Removes a plugin from the CLI.
 
 ```
 USAGE
-  $ backlog-exporter plugins remove [PLUGIN...] [-h] [-v]
+  $ techblog_cms plugins remove [PLUGIN...] [-h] [-v]
 
 ARGUMENTS
   PLUGIN...  plugin to uninstall
@@ -507,20 +507,20 @@ DESCRIPTION
   Removes a plugin from the CLI.
 
 ALIASES
-  $ backlog-exporter plugins unlink
-  $ backlog-exporter plugins remove
+  $ techblog_cms plugins unlink
+  $ techblog_cms plugins remove
 
 EXAMPLES
-  $ backlog-exporter plugins remove myplugin
+  $ techblog_cms plugins remove myplugin
 ```
 
-## `backlog-exporter plugins reset`
+## `techblog_cms plugins reset`
 
 Remove all user-installed and linked plugins.
 
 ```
 USAGE
-  $ backlog-exporter plugins reset [--hard] [--reinstall]
+  $ techblog_cms plugins reset [--hard] [--reinstall]
 
 FLAGS
   --hard       Delete node_modules and package manager related files in addition to uninstalling plugins.
@@ -529,13 +529,13 @@ FLAGS
 
 _See code: [@oclif/plugin-plugins](https://github.com/oclif/plugin-plugins/blob/v5.4.34/src/commands/plugins/reset.ts)_
 
-## `backlog-exporter plugins uninstall [PLUGIN]`
+## `techblog_cms plugins uninstall [PLUGIN]`
 
 Removes a plugin from the CLI.
 
 ```
 USAGE
-  $ backlog-exporter plugins uninstall [PLUGIN...] [-h] [-v]
+  $ techblog_cms plugins uninstall [PLUGIN...] [-h] [-v]
 
 ARGUMENTS
   PLUGIN...  plugin to uninstall
@@ -548,22 +548,22 @@ DESCRIPTION
   Removes a plugin from the CLI.
 
 ALIASES
-  $ backlog-exporter plugins unlink
-  $ backlog-exporter plugins remove
+  $ techblog_cms plugins unlink
+  $ techblog_cms plugins remove
 
 EXAMPLES
-  $ backlog-exporter plugins uninstall myplugin
+  $ techblog_cms plugins uninstall myplugin
 ```
 
 _See code: [@oclif/plugin-plugins](https://github.com/oclif/plugin-plugins/blob/v5.4.34/src/commands/plugins/uninstall.ts)_
 
-## `backlog-exporter plugins unlink [PLUGIN]`
+## `techblog_cms plugins unlink [PLUGIN]`
 
 Removes a plugin from the CLI.
 
 ```
 USAGE
-  $ backlog-exporter plugins unlink [PLUGIN...] [-h] [-v]
+  $ techblog_cms plugins unlink [PLUGIN...] [-h] [-v]
 
 ARGUMENTS
   PLUGIN...  plugin to uninstall
@@ -576,20 +576,20 @@ DESCRIPTION
   Removes a plugin from the CLI.
 
 ALIASES
-  $ backlog-exporter plugins unlink
-  $ backlog-exporter plugins remove
+  $ techblog_cms plugins unlink
+  $ techblog_cms plugins remove
 
 EXAMPLES
-  $ backlog-exporter plugins unlink myplugin
+  $ techblog_cms plugins unlink myplugin
 ```
 
-## `backlog-exporter plugins update`
+## `techblog_cms plugins update`
 
 Update installed plugins.
 
 ```
 USAGE
-  $ backlog-exporter plugins update [-h] [-v]
+  $ techblog_cms plugins update [-h] [-v]
 
 FLAGS
   -h, --help     Show CLI help.
@@ -710,7 +710,7 @@ Backlog の書式がそのまま保持されます。
 
 ## 開発への貢献
 
-backlog-exporterはオープンソースプロジェクトです。バグ報告、機能提案、プルリクエストなど、あらゆる形での貢献を歓迎しています。
+techblog_cmsはオープンソースプロジェクトです。バグ報告、機能提案、プルリクエストなど、あらゆる形での貢献を歓迎しています。
 
 詳しくは [CONTRIBUTING.md](docs/CONTRIBUTING.md) をご覧ください。
 
